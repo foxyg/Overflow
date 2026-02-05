@@ -9,7 +9,9 @@ using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddServiceDefaults();
+builder.Services.AddHealthChecks();
+
+//builder.AddServiceDefaults();
 
 // Add services to the container.
 
@@ -34,7 +36,9 @@ builder.Services.AddOpenTelemetry().WithTracing(traceProviderBuilder =>
 {
     traceProviderBuilder.SetResourceBuilder(ResourceBuilder.CreateDefault()
         .AddService(builder.Environment.ApplicationName))
-        .AddSource("Wolverine");
+        .AddSource("Wolverine")
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation();
 });
 
 builder.Host.UseWolverine(opts =>

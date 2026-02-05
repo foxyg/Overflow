@@ -11,7 +11,9 @@ using Wolverine.RabbitMQ;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddServiceDefaults();
+builder.Services.AddHealthChecks();
+
+//builder.AddServiceDefaults();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -21,7 +23,9 @@ builder.Services.AddOpenTelemetry().WithTracing(traceProviderBuilder =>
 {
     traceProviderBuilder.SetResourceBuilder(ResourceBuilder.CreateDefault()
         .AddService(builder.Environment.ApplicationName))
-        .AddSource("Wolverine");
+        .AddSource("Wolverine")
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation();
         //.AddOtlpExporter(options =>
         //{
         //    options.Endpoint = new Uri("http://localhost:4317");
